@@ -1,0 +1,186 @@
+{
+  "seed": 42,
+  "dataset_analyzer": {
+    "correlation_method": "pearson",
+    "min_numeric_for_correlation": 2
+  },
+  "policy_generator": {
+    "policy_levels": {
+      "conservative": {
+        "rate_drop": 0.0
+      },
+      "moderate": {
+        "rate_drop": 0.1
+      },
+      "strong": {
+        "rate_drop": 0.2
+      }
+    },
+    "level_thresholds": {
+      "conservative": [
+        0.0,
+        0.34
+      ],
+      "moderate": [
+        0.34,
+        0.67
+      ],
+      "strong": [
+        0.67,
+        1.01
+      ]
+    },
+    "signal_weights": {
+      "small_dataset": 0.25,
+      "low_samples_features": 0.15,
+      "feature_redundancy": 0.1,
+      "missingness": 0.15,
+      "imbalance": 0.15,
+      "dimensionality": 0.1,
+      "noise": 0.07,
+      "outlier": 0.03
+    },
+    "signal_params": {
+      "small_dataset": {
+        "tiny_samples": 100,
+        "large_samples": 5000
+      },
+      "low_samples_features": {
+        "low_ratio": 10,
+        "high_ratio": 100
+      },
+      "feature_redundancy": {
+        "low_corr": 0.1,
+        "high_corr": 0.8
+      },
+      "missingness": {
+        "low_missing": 0.0,
+        "high_missing": 20.0
+      },
+      "imbalance": {
+        "balanced_ratio": 1.0,
+        "severe_ratio": 5.0
+      }
+    },
+    "small_dataset_safety": {
+      "tiny_samples": 100,
+      "conservative_until_samples": 150,
+      "minimum_evidence_score": 0.4
+    }
+  },
+  "dart": {
+    "max_rounds": 60,
+    "adapt_every": 10,
+    "min_rate_drop": 0.0,
+    "max_rate_drop": 0.2,
+    "step_size": 0.05,
+    "window_size": 1,
+    "skip_drop": 0.0,
+    "one_drop": 0,
+    "normalize_type": "tree",
+    "sample_type": "uniform"
+  },
+  "context": {
+    "context_dim": 7,
+    "max_loss": 5.0,
+    "f1_average": "weighted"
+  },
+  "reward": {
+    "validation_improvement_weight": 1.0,
+    "classification_quality_weight": 0.5,
+    "accuracy_gain_weight": 0.5,
+    "f1_gain_weight": 0.5,
+    "generalization_penalty_weight": 0.2,
+    "instability_penalty_weight": 0.1,
+    "policy_change_penalty_weight": 0.01,
+    "stability_reward_weight": 0.02,
+    "stability_loss_threshold": 0.01,
+    "stability_accuracy_threshold": 0.01,
+    "policy_change_decay_rate": 0.02,
+    "change_threshold_for_free_pass": 0.01,
+    "loss_scale": 1.0,
+    "classification_scale": 0.1,
+    "gap_scale": 0.1,
+    "max_generalization_penalty": 1.0,
+    "max_instability_penalty": 1.0,
+    "trend_baseline_weight": 1.0,
+    "trend_history_size": 6,
+    "trend_min_history": 2,
+    "trend_min_confidence": 0.5,
+    "meaningful_action_improvement": 0.008
+  },
+  "bandit": {
+    "context_size": 7,
+    "epsilon": 0.05,
+    "alpha": 0.75,
+    "ridge": 1.0,
+    "reward_clip": 2.0,
+    "epsilon_decay": 0.97,
+    "min_epsilon": 0.02,
+    "warmup": true
+  },
+  "heuristic": {
+    "conservative_trend_guard": true,
+    "negative_reward_to_change": 0.008,
+    "rate_evaluator": {
+      "validation_improvement_weight": 0.35,
+      "classification_gain_weight": 0.35,
+      "generalization_weight": 0.2,
+      "stability_weight": 0.1,
+      "ewma_alpha": 0.3,
+      "neighbor_margin": 0.02,
+      "min_observations": 2,
+      "exploration_bonus": 0.015,
+      "confidence_prior": 2.5,
+      "confidence_floor": 0.35,
+      "strong_current_score": 0.05,
+      "strong_current_margin": 0.035,
+      "trend_history_size": 6,
+      "trend_min_history": 2,
+      "trend_min_confidence": 0.5
+    },
+    "low_risk_threshold": 0.37,
+    "low_risk_change_margin": 0.07,
+    "balanced_probing": true,
+    "exploration_decisions": 8,
+    "min_value_observations": 1,
+    "probe_expansion_threshold": 0.035,
+    "probe_unseen_neighbors": true,
+    "min_hold_steps": 1,
+    "weak_reward_threshold": 0.01,
+    "strong_reward_threshold": 0.04,
+    "confidence_floor": 0.35,
+    "low_confidence_hold": true,
+    "low_risk_probe_budget": 1,
+    "anchor_protection_enabled": true,
+    "small_dataset_anchor_protection": true,
+    "small_dataset_anchor_until": 150,
+    "anchor_escape_reward_threshold": 0.04,
+    "anchor_escape_consecutive_windows": 2
+  },
+  "memory": {
+    "path": "results/policy_memory.json",
+    "max_records": 500,
+    "similarity_threshold": 0.9
+  },
+  "preprocessing": {
+    "enabled": true
+  },
+  "research_policy": {
+    "fuzzy_profile": true,
+    "delayed_credit_window": 2,
+    "local_counterfactual_proxy": "trend_detrended_neighbor_comparison",
+    "small_dataset_goal": "conservative_and_stable",
+    "stress_dataset_goal": "allow_progressive_rate_exploration",
+    "rate_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ]
+  }
+}
+
