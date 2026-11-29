@@ -1,3 +1,0 @@
-method,evaluation_units,mean_accuracy,mean_log_loss,mean_selected_rate_drop,mean_selected_skip_drop
-Random Search (5 configurations),180,0.8993491914558704,0.26281741774504974,0.065,0.39444444444444443
-"Fixed Default (0.10, 0.50)",180,0.8993491914558704,0.26281741774504974,0.09999999999999998,0.5
